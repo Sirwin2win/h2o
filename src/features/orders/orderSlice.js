@@ -4,15 +4,17 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import * as orderAPI from "./orderApi";
 
 // Thunks
-
 export const fetchOrders = createAsyncThunk(
   "orders/fetchOrders",
   async (_, thunkAPI) => {
     try {
-      const response = await orderAPI.fetchOrdersAPI();
-      return response.data; // assuming your API returns array of products
+      const token = localStorage.getItem("token");
+      const response = await orderAPI.fetchOrdersAPI(token);
+      return response.data.orders;
     } catch (err) {
-      return thunkAPI.rejectWithValue(err.response?.data || err.message);
+      return thunkAPI.rejectWithValue(
+        err.response?.data || err.message
+      );
     }
   },
 );
@@ -125,6 +127,7 @@ const orderSlice = createSlice({
   totalAmount: 0,
   currentOrder: null,
   status: "idle",
+  getStatus: "idle",
   verifyStatus: "idle",
   refStatus: "idle",
   orderStatus: "idle",
@@ -140,15 +143,15 @@ const orderSlice = createSlice({
     builder
       // fetch all products
       .addCase(fetchOrders.pending, (state) => {
-        state.status = "loading";
+        state.getStatus = "loading";
         state.error = null;
       })
       .addCase(fetchOrders.fulfilled, (state, action) => {
-  state.status = "succeeded";
+  state.getStatus = "succeeded";
   state.orders = action.payload;
 })
       .addCase(fetchOrders.rejected, (state, action) => {
-        state.status = "failed";
+        state.getStatus = "failed";
         state.error = action.payload;
       })
 

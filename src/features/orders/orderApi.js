@@ -4,7 +4,12 @@ import axios from "axios";
 
 const API_BASE = "https://api2.buywaterh2o.com/api/orders";
 
-export const fetchOrdersAPI = () => axios.get(API_BASE);
+export const fetchOrdersAPI = (token) =>
+  axios.get(API_BASE, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
 export const fetchOrderByIdAPI = (userId) => axios.get(`${API_BASE}/${userId}`);
 export const fetchOrderByUserIdAPI = (token) =>
   axios.get(`${API_BASE}/user`, {

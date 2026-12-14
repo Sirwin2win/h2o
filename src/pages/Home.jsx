@@ -62,15 +62,18 @@ const Home = () => {
                 <h2 className="mb-2 text-lg font-medium dark:text-white text-gray-900">
                   {product.title}
                 </h2>
-                <p className="mb-2 text-base dark:text-gray-300 text-gray-700">
+                {/* <p className="mb-2 text-base dark:text-gray-300 text-gray-700">
                   {product.description}
-                </p>
+                </p> */}
                 <div className="flex items-center">
                   <p className="mr-2 text-lg font-semibold text-gray-900 dark:text-white">
                     ₦{product.price}
                   </p>
                 </div>
               </div>
+               <button className="bg-[#007bff] text-white p-2 rounded-lg">
+                Order Now
+              </button>
             </Link>
           </div>
         ))}

@@ -62,14 +62,19 @@ const Product = () => {
                   {product.title}
                 </h2>
                 <p className="mb-2 text-base dark:text-gray-300 text-gray-700"></p>
-                <div className="flex items-center">
+                <div className="flex items-center mb-5">
                   <p className="mr-2 text-lg font-semibold text-gray-900 dark:text-white">
                     ₦{product.price}
                   </p>
                   <p className="text-base  font-medium text-gray-500 line-through dark:text-gray-300"></p>
                   {/* <p className="ml-auto text-base font-medium text-blue-700">20% off</p> */}
+                  
                 </div>
+                <button className="bg-[#007bff] text-white p-2 rounded-lg">
+                Order Now
+              </button>
               </div>
+             
             </Link>
           </div>
         ))}

@@ -13,8 +13,8 @@ import { FaChevronCircleLeft,FaChevronCircleRight } from "react-icons/fa";
 
 const CardSlide = () => {
 const data = [
-  {id:1, img:bottle30, name:"Boottled water 30cl"},
-  {id:2, img:bottle35, name:"Boottled water 35cl"},
+  {id:1, img:bottle30, name:"SeaPure water"},
+  {id:2, img:bottle35, name:"Sip Your Water"},
   {id:3, img:bottle40, name:"Boottled water 40cl"},
   {id:4, img:bottle50, name:"Boottled water 50cl"},
   {id:5, img:bottle75, name:"Boottled water 75cl"},
@@ -86,9 +86,9 @@ const data = [
               />
               <h4>{product.name}</h4>
               <p>{product.price}</p>
-              <button style={{ padding: "6px 12px", background: "#007bff", color: "#fff", border: "none", borderRadius: "4px", cursor: "pointer" }}>
-                Order Now
-              </button>
+              {/* <button style={{ padding: "6px 12px", background: "#007bff", color: "#fff", border: "none", borderRadius: "4px", cursor: "pointer" }}>
+                See
+              </button> */}
             </div>
           </div>
         ))}
