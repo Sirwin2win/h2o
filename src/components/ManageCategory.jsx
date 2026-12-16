@@ -1,59 +1,240 @@
-import React, { useEffect } from 'react'
-import { FaRegTrashAlt,FaRegEdit  } from "react-icons/fa";
-import { Link } from 'react-router-dom';
-import { LiaCalendarWeekSolid } from 'react-icons/lia';
-import { useDispatch, useSelector } from 'react-redux';
-import { deleteCategory , fetchCategories} from '../features/category/categorySlice';
 
+import React, { useEffect } from 'react';
+
+import {
+  FaRegTrashAlt,
+  FaRegEdit,
+  FaPlus,
+  FaTags
+} from 'react-icons/fa';
+
+import { Link } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+
+import {
+  deleteCategory,
+  fetchCategories
+} from '../features/category/categorySlice';
 
 const ManageCategory = () => {
-        const dispatch = useDispatch()
-        const {categories, status, error} = useSelector((state)=> state.categories)
-        const user = useSelector((state)=> state.auth.user)
-            useEffect(()=>{
-              if(status==='idle'){
-                dispatch(fetchCategories())
-              }
-            },[status, dispatch])
-            if(status === "loading"){
-              return <div>Loading...</div>
-            }
-            if(status === 'faile'){
-              return <div>Error : {error}</div>
-            }
-        
-             const handleDelete = (id) => {
-            if (window.confirm('Are you sure you want to delete this category?')) {
-              dispatch(deleteCategory(id));
-            }
-          };
+  const dispatch = useDispatch();
+
+  const { categories, status, error } = useSelector(
+    (state) => state.categories
+  );
+
+  const { user, permissions = [] } = useSelector(
+    (state) => state.auth
+  );
+
+  // PERMISSION CHECKS
+  const canCreate = permissions.includes('categories.create');
+  const canEdit = permissions.includes('categories.edit');
+  const canDelete = permissions.includes('categories.delete');
+
+  const hasActions = canEdit || canDelete;
+
+  // FETCH CATEGORIES
+  useEffect(() => {
+    if (status === 'idle') {
+      dispatch(fetchCategories());
+    }
+  }, [status, dispatch]);
+
+  // DELETE CATEGORY
+  const handleDelete = (id) => {
+    if (window.confirm('Are you sure you want to delete this category?')) {
+      dispatch(deleteCategory(id));
+    }
+  };
+
+  // LOADING
+  if (status === 'loading') {
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        <p className="text-lg font-semibold text-blue-700">
+          Loading categories...
+        </p>
+      </div>
+    );
+  }
+
+  // ERROR
+  if (status === 'failed') {
+    return (
+      <div className="text-center text-red-600 p-6">
+        Error: {error}
+      </div>
+    );
+  }
+
   return (
-    <div>
-        <table className="w-full text-left table-auto">
-      <thead>
-        <tr className="bg-gray-200">
-          <th className="px-4 py-2">ID</th>
-          <th className="px-4 py-2">NAME</th>
-          <th className="px-4 py-2">ACTION</th>
-        </tr>
-      </thead>
-      <tbody>
-        {categories.map((cat)=>(
-             <tr className="border-b" key={cat.id}>
-          <td className="px-2 py-2">{cat.id}</td>
-          <td className="px-2 py-2">{cat.name}</td>
-          {user.role == 'admin'?
+    <div className="min-h-screen bg-gray-100 p-4 md:p-8">
 
-<td className="px-2 py-2 mt-13 flex"><Link to={`/edit/${cat.id}`}><FaRegEdit className='text-orange-500 mr-2' /></Link> | <FaRegTrashAlt className='text-red-500 ml-2' onClick={() => handleDelete(product.id)} /> </td>
-         :
-<td className="px-2 py-2">{cat.name}</td>
-        }
-        </tr>
-        ))}
-      </tbody>
-    </table>
+      {/* HEADER */}
+      <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+
+        <div>
+          <h1 className="text-2xl font-bold text-gray-800">
+            Category Management
+          </h1>
+
+          <p className="text-gray-500 mt-1">
+            Manage your product categories here.
+          </p>
         </div>
-  )
-}
 
-export default ManageCategory
+        {canCreate && (
+          <Link
+            to="/create-category"
+            className="flex items-center gap-2 bg-blue-700 hover:bg-blue-800 text-white px-5 py-3 rounded-lg font-semibold transition"
+          >
+            <FaPlus />
+            Add New Category
+          </Link>
+        )}
+
+      </div>
+
+      {/* STATISTICS */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+
+        <div className="bg-white p-6 rounded-xl shadow-sm">
+          <div className="flex items-center gap-3">
+
+            <FaTags className="text-3xl text-blue-700" />
+
+            <div>
+              <p className="text-gray-500 text-sm">
+                Total Categories
+              </p>
+
+              <h2 className="text-2xl font-bold">
+                {categories?.length || 0}
+              </h2>
+            </div>
+
+          </div>
+        </div>
+
+        <div className="bg-white p-6 rounded-xl shadow-sm">
+          <p className="text-gray-500 text-sm">
+            Logged in as
+          </p>
+
+          <h2 className="text-xl font-bold">
+            {user?.name || 'User'}
+          </h2>
+        </div>
+
+      </div>
+
+      {/* CATEGORY TABLE */}
+      <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+
+        <div className="p-5 border-b">
+          <h2 className="text-lg font-bold text-gray-800">
+            All Categories
+          </h2>
+
+          {!canCreate && !hasActions && (
+            <p className="text-sm text-gray-500 mt-1">
+              You have permission to view categories only.
+            </p>
+          )}
+        </div>
+
+        <div className="overflow-x-auto">
+
+          <table className="w-full text-left">
+
+            <thead className="bg-gray-100 text-gray-600 text-sm">
+              <tr>
+                <th className="px-6 py-4">ID</th>
+                <th className="px-6 py-4">CATEGORY NAME</th>
+
+                {hasActions && (
+                  <th className="px-6 py-4 text-center">
+                    ACTIONS
+                  </th>
+                )}
+              </tr>
+            </thead>
+
+            <tbody>
+
+              {categories?.length > 0 ? (
+
+                categories.map((cat) => (
+
+                  <tr
+                    key={cat.id}
+                    className="border-b hover:bg-gray-50 transition"
+                  >
+
+                    <td className="px-6 py-4 text-gray-600">
+                      {cat.id}
+                    </td>
+
+                    <td className="px-6 py-4 font-medium text-gray-800">
+                      {cat.name}
+                    </td>
+
+                    {hasActions && (
+                      <td className="px-6 py-4">
+                        <div className="flex justify-center items-center gap-4">
+
+                          {canEdit && (
+                            <Link
+                              to={`/edit-category/${cat.id}`}
+                              title="Edit Category"
+                              className="text-orange-500 hover:text-orange-700"
+                            >
+                              <FaRegEdit size={20} />
+                            </Link>
+                          )}
+
+                          {canDelete && (
+                            <button
+                              onClick={() => handleDelete(cat.id)}
+                              title="Delete Category"
+                              className="text-red-500 hover:text-red-700"
+                            >
+                              <FaRegTrashAlt size={20} />
+                            </button>
+                          )}
+
+                        </div>
+                      </td>
+                    )}
+
+                  </tr>
+
+                ))
+
+              ) : (
+
+                <tr>
+                  <td
+                    colSpan={hasActions ? 3 : 2}
+                    className="text-center py-12 text-gray-500"
+                  >
+                    No categories found.
+                  </td>
+                </tr>
+
+              )}
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+  );
+};
+
+export default ManageCategory;
