@@ -40,6 +40,7 @@ import Delete from "./components/Delete";
 import PrivacyPolicy from "./components/PrivacyPolicy";
 import PaymentFailed from "./components/PaymentFailed";
 import { AssignPermissions } from "./components/AssignPermissions";
+import EditCategoryForm from "./forms/EditCategoryForm";
 
 function App() {
   return (
@@ -55,6 +56,7 @@ function App() {
           {/* <Route path='/product/:id' element={<ProductDetail />} /> */}
           <Route path="/product/:id" element={<DetailPage />} />
           <Route path="/edit/:id" element={<EditProductForm />} />
+          <Route path="/edit-category/:id" element={<EditCategoryForm />} />
           <Route path="/create-product" element={<ProductForm />} />
           <Route path="/pay" element={<Pay />} />
           <Route path="/payment-success" element={<PaymentSuccess />} />

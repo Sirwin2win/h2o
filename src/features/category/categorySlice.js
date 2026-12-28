@@ -17,14 +17,23 @@ export const fetchCategories = createAsyncThunk(
   }
 );
 
+
 export const fetchCategory = createAsyncThunk(
-  'categories/fetchCategory',
+  "categories/fetchCategory",
   async (id, thunkAPI) => {
     try {
       const response = await categoryAPI.fetchCategoryByIdAPI(id);
-      return response.data;
+
+      console.log("FETCH CATEGORY RESPONSE:", response.data);
+
+      return response.data.data;
+
     } catch (err) {
-      return thunkAPI.rejectWithValue(err.response?.data || err.message);
+      console.error("FETCH CATEGORY ERROR:", err);
+
+      return thunkAPI.rejectWithValue(
+        err.response?.data?.message || err.message
+      );
     }
   }
 );
@@ -42,13 +51,30 @@ export const addCategory = createAsyncThunk(
 );
 
 export const updateCategory = createAsyncThunk(
-  'categories/updateCategory',
-  async ({ id, updatedFields }, thunkAPI) => {
+  "categories/updateCategory",
+  async ({ id, name }, thunkAPI) => {
     try {
-      const response = await categoryAPI.updateCategoryAPI(id, updatedFields);
+      const token = thunkAPI.getState().auth.token;
+
+      if (!token) {
+        return thunkAPI.rejectWithValue(
+          "Authentication token not found. Please log in again."
+        );
+      }
+
+      const response = await categoryAPI.updateCategoryAPI(
+        id,
+        { name },
+        token
+      );
+
       return response.data;
+
     } catch (err) {
-      return thunkAPI.rejectWithValue(err.response?.data || err.message);
+      return thunkAPI.rejectWithValue(
+        err.response?.data?.message ||
+        "Failed to update category"
+      );
     }
   }
 );
@@ -97,19 +123,23 @@ const categorySlice = createSlice({
         state.error = action.payload;
       })
 
-      // fetch one product
       .addCase(fetchCategory.pending, (state) => {
-        state.status = 'loading';
-        state.error = null;
-      })
-      .addCase(fetchCategory.fulfilled, (state, action) => {
-        state.status = 'succeeded';
-        state.currentCategory = action.payload;
-      })
-      .addCase(fetchCategory.rejected, (state, action) => {
-        state.status = 'failed';
-        state.error = action.payload;
-      })
+  state.status = "loading";
+  state.error = null;
+  state.currentCategory = null;
+})
+
+.addCase(fetchCategory.fulfilled, (state, action) => {
+  state.status = "succeeded";
+  state.currentCategory = action.payload;
+
+  console.log("CATEGORY STORED:", action.payload);
+})
+
+.addCase(fetchCategory.rejected, (state, action) => {
+  state.status = "failed";
+  state.error = action.payload;
+})
 
       // add product
       .addCase(addCategory.pending, (state) => {
