@@ -5,15 +5,19 @@ import * as mailAPI from './mailApi';
 
 // Thunks
 
-
 export const addMail = createAsyncThunk(
-  'mails/addMail',
+  "mails/addMail",
   async (mail, thunkAPI) => {
     try {
       const response = await mailAPI.createMailAPI(mail);
       return response.data;
+
     } catch (err) {
-      return thunkAPI.rejectWithValue(err.response?.data || err.message);
+      return thunkAPI.rejectWithValue(
+        err.response?.data || {
+          message: err.message,
+        }
+      );
     }
   }
 );
@@ -52,6 +56,7 @@ const mailSlice = createSlice({
     mails: [],
     //currentMail: null,  // for editing / viewing one
     status: 'idle', // 'idle' | 'loading' | 'succeeded' | 'failed'
+    addStatus: 'idle', // 'idle' | 'loading' | 'succeeded' | 'failed'
     resetStatus: 'idle', // 'idle' | 'loading' | 'succeeded' | 'failed'
     updateStatus: 'idle', // 'idle' | 'loading' | 'succeeded' | 'failed'
     error: null,
@@ -62,15 +67,15 @@ const mailSlice = createSlice({
       
       // add mail
       .addCase(addMail.pending, (state) => {
-        state.status = 'loading';
+        state.addStatus = 'loading';
         state.error = null;
       })
       .addCase(addMail.fulfilled, (state, action) => {
-        state.status = 'succeeded';
+        state.addStatus = 'succeeded';
         state.mails.push(action.payload);
       })
       .addCase(addMail.rejected, (state, action) => {
-        state.status = 'failed';
+        state.addStatus = 'failed';
         state.error = action.payload;
       })
       

@@ -4,7 +4,7 @@ import axios from "axios";
 const API_BASE = "https://api2.buywaterh2o.com";
 
 export const createMailAPI = (mail) =>
-  axios.post(API_BASE, mail);
+  axios.post(`${API_BASE}/send-email`, mail);
 
 export const resetMailAPI = (email) =>
   axios.post(`${API_BASE}/api/reset/forgot-password`, {

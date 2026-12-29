@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import leather from "../assets/images/WIN1.jpg";
+// import leather from "../assets/images/WIN1.jpg";
 import { BiMenu, BiX } from "react-icons/bi";
 import { Link } from "react-router-dom";
 

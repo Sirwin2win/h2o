@@ -1,12 +1,4 @@
 import React, { useEffect } from "react";
-import headset1 from "../assets/images/headset1.avif";
-import dress4 from "../assets/images/dress4.avif";
-import laptop2 from "../assets/images/laptop2.avif";
-import nike3 from "../assets/images/nike3.avif";
-import phone1 from "../assets/images/phone1.avif";
-import cowgirl from "../assets/images/cowgirl.avif";
-import headset3 from "../assets/images/headset3.avif";
-import laptop4 from "../assets/images/laptop4.avif";
 import Slide from "../components/Slide";
 // import ProductCard from '../components/ProductCard'
 // import { useGetProductsQuery } from '../features/apiSlice'

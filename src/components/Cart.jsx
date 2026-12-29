@@ -1,5 +1,5 @@
 import React from 'react'
-import img from '../assets/images/women.avif'
+import img from '../assets/images/cup.avif'
 import { useDispatch, useSelector } from 'react-redux'
 
 
