@@ -22,28 +22,30 @@ export const fetchProductByIdAPI = (id) =>
   axios.get(`${API_BASE}/${id}`);
 
 // Create product
+export const createProductAPI = (product) =>
+  axios.post(API_BASE, product);
 // export const createProductAPI = (product, token) =>
 //   axios.post(API_BASE, product, {
 //     headers: getAuthHeaders(token),
 //   });
 
 
-export const createProductAPI = async (product, token) => {
-  if (!token) {
-    throw new Error("Authentication token is missing");
-  }
+// export const createProductAPI = async (product, token) => {
+//   if (!token) {
+//     throw new Error("Authentication token is missing");
+//   }
 
-  const response = await axios({
-    method: "POST",
-    url: API_BASE,
-    data: product,
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
+//   const response = await axios({
+//     method: "POST",
+//     url: API_BASE,
+//     data: product,
+//     headers: {
+//       Authorization: `Bearer ${token}`,
+//     },
+//   });
 
-  return response;
-};
+//   return response;
+// };
 
 
 
@@ -54,7 +56,7 @@ export const updateProductAPI = (id, product, token) =>
   });
 
 // Delete product
-export const deleteProductAPI = (id, token) =>
+export const deleteProductAPI = (id) =>
   axios.delete(`${API_BASE}/${id}`, {
-    headers: getAuthHeaders(token),
+    // headers: getAuthHeaders(token),
   });

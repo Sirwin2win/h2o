@@ -35,13 +35,13 @@ export const addProduct = createAsyncThunk(
   "products/addProduct",
   async (product, thunkAPI) => {
     try {
-      const token = thunkAPI.getState().auth.user?.token;
+      // const token = thunkAPI.getState().auth.user?.token;
 
-      console.log("TOKEN EXISTS:", !!token);
+      // console.log("TOKEN EXISTS:", !!token);
 
       const response = await productAPI.createProductAPI(
         product,
-        token
+        // token
       );
 
       return response.data;
@@ -60,6 +60,35 @@ export const addProduct = createAsyncThunk(
     }
   }
 );
+// export const addProduct = createAsyncThunk(
+//   "products/addProduct",
+//   async (product, thunkAPI) => {
+//     try {
+//       const token = thunkAPI.getState().auth.user?.token;
+
+//       console.log("TOKEN EXISTS:", !!token);
+
+//       const response = await productAPI.createProductAPI(
+//         product,
+//         token
+//       );
+
+//       return response.data;
+
+//     } catch (err) {
+//       console.error(
+//         "CREATE PRODUCT ERROR:",
+//         err.response?.data || err.message
+//       );
+
+//       return thunkAPI.rejectWithValue(
+//         err.response?.data || {
+//           message: err.message,
+//         }
+//       );
+//     }
+//   }
+// );
 
 export const updateProduct = createAsyncThunk(
   "products/updateProduct",
@@ -94,9 +123,9 @@ export const deleteProduct = createAsyncThunk(
   "products/deleteProduct",
   async (id, thunkAPI) => {
     try {
-      const token = thunkAPI.getState().auth.user?.token;
+      // const token = thunkAPI.getState().auth.user?.token;
 
-      await productAPI.deleteProductAPI(id, token);
+      await productAPI.deleteProductAPI(id);
 
       return id;
 

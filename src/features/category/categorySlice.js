@@ -24,7 +24,7 @@ export const fetchCategory = createAsyncThunk(
     try {
       const response = await categoryAPI.fetchCategoryByIdAPI(id);
 
-      console.log("FETCH CATEGORY RESPONSE:", response.data);
+      // console.log("FETCH CATEGORY RESPONSE:", response.data);
 
       return response.data.data;
 
@@ -54,18 +54,18 @@ export const updateCategory = createAsyncThunk(
   "categories/updateCategory",
   async ({ id, name }, thunkAPI) => {
     try {
-      const token = thunkAPI.getState().auth.token;
+      // const token = thunkAPI.getState().auth.token;
 
-      if (!token) {
-        return thunkAPI.rejectWithValue(
-          "Authentication token not found. Please log in again."
-        );
-      }
+      // if (!token) {
+      //   return thunkAPI.rejectWithValue(
+      //     "Authentication token not found. Please log in again."
+      //   );
+      // }
 
       const response = await categoryAPI.updateCategoryAPI(
         id,
         { name },
-        token
+        // token
       );
 
       return response.data;

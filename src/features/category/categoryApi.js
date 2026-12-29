@@ -23,45 +23,77 @@ export const fetchCategoryByIdAPI = (id) => {
 // CREATE CATEGORY (ADMIN ONLY)
 // ==========================================
 
-export const createCategoryAPI = (category, token) => {
+export const createCategoryAPI = (category) => {
   return axios.post(
     API_BASE,
     category,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
+    // {
+    //   headers: {
+    //     Authorization: `Bearer ${token}`,
+    //   },
+    // }
   );
 };
+// export const createCategoryAPI = (category, token) => {
+//   return axios.post(
+//     API_BASE,
+//     category,
+//     {
+//       headers: {
+//         Authorization: `Bearer ${token}`,
+//       },
+//     }
+//   );
+// };
 
 // ==========================================
 // UPDATE CATEGORY (ADMIN ONLY)
 // ==========================================
 
-export const updateCategoryAPI = (id, category, token) => {
+export const updateCategoryAPI = (id, category) => {
   return axios.put(
     `${API_BASE}/${id}`,
     category,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
+    // {
+    //   headers: {
+    //     Authorization: `Bearer ${token}`,
+    //   },
+    // }
   );
 };
+// export const updateCategoryAPI = (id, category, token) => {
+//   return axios.put(
+//     `${API_BASE}/${id}`,
+//     category,
+//     {
+//       headers: {
+//         Authorization: `Bearer ${token}`,
+//       },
+//     }
+//   );
+// };
 
 // ==========================================
 // DELETE CATEGORY (ADMIN ONLY)
 // ==========================================
 
-export const deleteCategoryAPI = (id, token) => {
+export const deleteCategoryAPI = (id) => {
   return axios.delete(
     `${API_BASE}/${id}`,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
+    // {
+    //   headers: {
+    //     Authorization: `Bearer ${token}`,
+    //   },
+    // }
   );
 };
+// export const deleteCategoryAPI = (id, token) => {
+//   return axios.delete(
+//     `${API_BASE}/${id}`,
+//     {
+//       headers: {
+//         Authorization: `Bearer ${token}`,
+//       },
+//     }
+//   );
+// };
