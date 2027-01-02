@@ -13,7 +13,15 @@ const LoginForm = () => {
     (state) => state.auth
   );
 
-  const from = location.state?.from?.pathname || "/sidebar";
+  // Get the original requested page
+  const from = location.state?.from;
+
+  // Prevent redirecting to external URLs
+  const redirectTo =
+    from?.pathname?.startsWith("/") &&
+    !from.pathname.startsWith("//")
+      ? `${from.pathname}${from.search || ""}${from.hash || ""}`
+      : "/sidebar";
 
   const [form, setForm] = useState({
     email: "",
@@ -23,9 +31,9 @@ const LoginForm = () => {
   // Redirect after successful login
   useEffect(() => {
     if (user) {
-      navigate(from, { replace: true });
+      navigate(redirectTo, { replace: true });
     }
-  }, [user, navigate, from]);
+  }, [user, navigate, redirectTo]);
 
   const handleChange = (e) => {
     setForm({
